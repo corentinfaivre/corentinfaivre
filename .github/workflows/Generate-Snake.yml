@@ -1,34 +1,34 @@
 name: Generate Snake Animation
 
 on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
   push:
     branches:
       - main
-  schedule:
-    - cron: "0 0 * * *" # Runs daily
 
 permissions:
-  contents: write  # <-- Donne la permission d'écrire dans le repo
+  contents: write
 
 jobs:
   generate-snake:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Generate Snake Animation
-        uses: Platane/snk@v3
+        uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: chaitanya-pratap-singh
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
             assets/github-snake.svg
             assets/github-snake-dark.svg?palette=github-dark
-            assets/ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
 
       - name: Commit and Push
         run: |
-          git config --local user.name "GitHub Action"
-          git config --local user.email "actions@github.com"
-          git add -A
-          git diff --quiet && git diff --cached --quiet || (git commit -m "Update snake animation" && git push)
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-snake.svg assets/github-snake-dark.svg
+          git diff --cached --quiet || (git commit -m "Update snake animation" && git push)
