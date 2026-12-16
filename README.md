@@ -54,7 +54,7 @@
 ## 📊 Statistiques GitHub
 
 <p align="center">
-  <img height="170" alt="GitHub stats" src="https://github-stats-extended.vercel.app/api?username=corentinfaivre&show_icons=true&theme=react&bg_color=0D1117" />
+  <img height="170" alt="GitHub stats" src="https://github-stats-extended.vercel.app/api?username=corentinfaivre&show_icons=true&theme=react&bg_color=0D1117&include_all_commits=true" />
   <img height="170" alt="Top languages" src="https://github-stats-extended.vercel.app/api/top-langs/?username=corentinfaivre&layout=compact&theme=react&bg_color=0D1117" />
 </p>
 
